@@ -29,7 +29,3 @@ npm run dev
 npm run build
 npm run sync-data
 ```
-# polsaizh
-# polsaizh
-# polsaizh
-# polsaizh

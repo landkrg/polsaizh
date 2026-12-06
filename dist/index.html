@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ЭкоИжевск — Карта переработки и гид по сортировке</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(window.location.search).get('theme');
+          var saved = localStorage.getItem('eco-izhevsk-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (q === 'dark' || (!q && (saved === 'dark' || (!saved && prefersDark)))) {
+            document.documentElement.classList.add('dark');
+          } else if (q === 'light') {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BaAj4cJA.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/icons-B18njr5v.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-DLUSn4Va.js">
+    <link rel="modulepreload" crossorigin href="/assets/maplibre-CogT7Sg_.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Be_AP1y0.css">
+  </head>
+  <body class="bg-[#F5F6F2] text-[#111C17] antialiased dark:bg-[#0A0F0D] dark:text-[#ECF2EE]">
+    <div id="root"></div>
+  </body>
+</html>

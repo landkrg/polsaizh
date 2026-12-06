@@ -1,0 +1,336 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -5%, rgba(16, 185, 129, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 90% 5%, rgba(14, 165, 233, 0.06), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -5%, rgba(52, 211, 153, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 90% 5%, rgba(56, 189, 248, 0.06), transparent 55%);
+  }
+
+  .font-display {
+    font-family: 'Unbounded', 'Manrope', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Soft, modern layered surfaces */
+.eco-surface {
+  border: 1px solid rgba(17, 28, 23, 0.08);
+  background-color: #FFFFFF;
+  box-shadow:
+    0 1px 2px rgba(17, 28, 23, 0.04),
+    0 10px 28px -8px rgba(17, 28, 23, 0.07);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.dark .eco-surface {
+  border-color: rgba(255, 255, 255, 0.08);
+  background-color: #121A16;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 14px 32px -10px rgba(0, 0, 0, 0.48);
+}
+
+.eco-surface-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 128, 79, 0.28);
+  box-shadow:
+    0 4px 10px rgba(17, 28, 23, 0.05),
+    0 16px 36px -8px rgba(16, 94, 61, 0.12);
+}
+
+.dark .eco-surface-interactive:hover {
+  border-color: rgba(52, 211, 153, 0.32);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    0 18px 36px -10px rgba(16, 185, 129, 0.14);
+}
+
+/* Modern sleek range slider */
+input[type="range"].eco-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #E5EAE7;
+}
+
+.dark input[type="range"].eco-slider {
+  background: #202D27;
+}
+
+input[type="range"].eco-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #147A4F;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(17, 28, 23, 0.22);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+}
+
+input[type="range"].eco-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 4px rgba(20, 122, 79, 0.16), 0 3px 10px rgba(17, 28, 23, 0.25);
+}
+
+.dark input[type="range"].eco-slider::-webkit-slider-thumb {
+  background: #34D399;
+  border-color: #121A16;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Smooth motion choreography */
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes waveSlide {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-10px); }
+}
+
+@keyframes tailWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes confettiDrop {
+  0% { opacity: 1; transform: translateY(-10px) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translateY(80px) rotate(260deg) scale(0.75); }
+}
+
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-7px) scale(1.04); }
+  70% { transform: translateY(0) scale(0.98); }
+}
+
+@keyframes blinkEye {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+
+@keyframes scoreFloat {
+  0% { opacity: 0; transform: translateY(6px) scale(0.85); }
+  25% { opacity: 1; transform: translateY(-4px) scale(1.05); }
+  100% { opacity: 0; transform: translateY(-28px) scale(0.95); }
+}
+
+@keyframes shakeWrong {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  85% { transform: translateX(3px); }
+}
+
+.animate-tab-enter {
+  animation: tabEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-score-float {
+  animation: scoreFloat 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake-wrong {
+  animation: shakeWrong 360ms ease-in-out;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+.animate-wave-slide {
+  animation: waveSlide 6s ease-in-out infinite;
+}
+
+.animate-tail-wag {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: tailWag 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.animate-mascot-bounce {
+  animation: mascotBounce 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blinkEye 4.8s ease-in-out infinite;
+}
+
+.animate-confetti {
+  animation: confettiDrop 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tab-enter,
+  .animate-float-slow,
+  .animate-wave-slide,
+  .animate-tail-wag,
+  .animate-spin-slow,
+  .animate-mascot-bounce,
+  .animate-blink,
+  .animate-confetti {
+    animation: none !important;
+  }
+}
+
+/* Custom Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 108, 0.26) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgba(110, 231, 183, 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 108, 0.26);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(110, 231, 183, 0.2);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  input[type="range"].eco-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* MapLibre clean glass overrides */
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(10px);
+}
+
+.dark .maplibregl-ctrl-attrib {
+  background: rgba(18, 26, 22, 0.85) !important;
+  color: #a3b8ae !important;
+}
+
+.dark .maplibregl-ctrl-attrib a {
+  color: #6ee7b7 !important;
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 14px !important;
+  overflow: hidden;
+  border: 1px solid rgba(17, 28, 23, 0.09) !important;
+  box-shadow: 0 6px 18px rgba(17, 28, 23, 0.1) !important;
+}
+
+.dark .maplibregl-ctrl-group {
+  background: #121A16 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+.dark .maplibregl-ctrl-group button {
+  background-color: #121A16 !important;
+  color: #ECF2EE !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark .maplibregl-ctrl-group button span {
+  filter: invert(1);
+}
+
+.maplibregl-popup-content {
+  padding: 12px 14px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(17, 28, 23, 0.08) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px);
+  font-family: 'Manrope', sans-serif !important;
+  box-shadow: 0 12px 30px rgba(17, 28, 23, 0.14) !important;
+}
+
+.dark .maplibregl-popup-content {
+  background: rgba(18, 26, 22, 0.96) !important;
+  color: #ECF2EE !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark .maplibregl-popup-tip {
+  border-top-color: #121A16 !important;
+}
+
+.osm-dark-fallback .maplibregl-canvas {
+  filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
