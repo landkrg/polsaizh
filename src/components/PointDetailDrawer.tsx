@@ -27,11 +27,12 @@ interface PointDetailDrawerProps {
 }
 
 const KIND_COVER_PHOTO: Record<PointKind, { img: string; caption: string }> = {
-  ecodom: { img: '/images/izhevsk-monument.jpg', caption: 'Экодом Удмуртии' },
-  fandomat: { img: '/images/plastic-bales.jpg', caption: 'Приём целой тары' },
-  container: { img: '/images/bottle-caps.jpg', caption: 'Городской спецбокс' },
-  charity: { img: '/images/folded-clothes.jpg', caption: 'Вещи в добрые руки' },
-  industrial: { img: '/images/cardboard-stack.jpg', caption: 'Пункт приёма сырья' },
+    ecodom: { img: `${import.meta.env.BASE_URL}images/izhevsk-monument.jpg`, caption: 'Экодом Удмуртии' },
+  fandomat: { img: `${import.meta.env.BASE_URL}images/plastic-bales.jpg`, caption: 'Приём целой тары' },
+  container: { img: `${import.meta.env.BASE_URL}images/bottle-caps.jpg`, caption: 'Городской спецбокс' },
+  charity: { img: `${import.meta.env.BASE_URL}images/folded-clothes.jpg`, caption: 'Вещи в добрые руки' },
+  industrial: { img: `${import.meta.env.BASE_URL}images/cardboard-stack.jpg`, caption: 'Пункт приёма сырья' },
+
 };
 
 export const PointDetailDrawer: React.FC<PointDetailDrawerProps> = ({
