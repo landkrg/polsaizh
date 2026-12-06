@@ -1,5 +1,8 @@
 import type { FractionId } from '../types/eco';
 
+const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
 export interface CityPostcard {
   id: string;
   districtMatch?: string;
@@ -15,7 +18,7 @@ export const IZHEVSK_POSTCARDS: CityPostcard[] = [
     districtMatch: 'Все',
     title: 'Ижевский пруд',
     subtitle: 'Набережная, чайки и чистый берег для прогулок',
-    image: '/images/izhevsk-pond.jpg',
+    image: assetUrl('images/izhevsk-pond.jpg'),
     badge: 'Весь город',
   },
   {
@@ -23,7 +26,7 @@ export const IZHEVSK_POSTCARDS: CityPostcard[] = [
     districtMatch: 'Октябрьский',
     title: 'Монумент и набережная Дудина',
     subtitle: 'Смотровая площадка с видом на весь пруд',
-    image: '/images/izhevsk-monument.jpg',
+    image: assetUrl('images/izhevsk-monument.jpg'),
     badge: 'Октябрьский р-н',
   },
   {
@@ -31,7 +34,7 @@ export const IZHEVSK_POSTCARDS: CityPostcard[] = [
     districtMatch: 'Индустриальный',
     title: 'Парк имени Кирова',
     subtitle: 'Хвойные аллеи в самом сердце Ижевска',
-    image: '/images/izhevsk-park.jpg',
+    image: assetUrl('images/izhevsk-park.jpg'),
     badge: 'Индустриальный р-н',
   },
   {
@@ -39,7 +42,7 @@ export const IZHEVSK_POSTCARDS: CityPostcard[] = [
     districtMatch: 'Первомайский',
     title: 'Исторический Арсенал',
     subtitle: 'Центр города, фандоматы и пункты приёма',
-    image: '/images/izhevsk-arsenal.jpg',
+    image: assetUrl('images/izhevsk-arsenal.jpg'),
     badge: 'Первомайский р-н',
   },
   {
@@ -47,7 +50,7 @@ export const IZHEVSK_POSTCARDS: CityPostcard[] = [
     districtMatch: 'Ленинский',
     title: 'Южная набережная пруда',
     subtitle: 'Пункты приёма в каждом районе города',
-    image: '/images/izhevsk-embankment.jpg',
+    image: assetUrl('images/izhevsk-embankment.jpg'),
     badge: 'Ленинский р-н',
   },
   {
@@ -55,7 +58,7 @@ export const IZHEVSK_POSTCARDS: CityPostcard[] = [
     districtMatch: 'Устиновский',
     title: 'Река Кама и леса Удмуртии',
     subtitle: 'Переработка бережёт воду и природу края',
-    image: '/images/kama-sunset.jpg',
+    image: assetUrl('images/kama-sunset.jpg'),
     badge: 'Устиновский р-н',
   },
 ];
@@ -75,7 +78,7 @@ export const MATERIAL_PHOTO_CARDS: MaterialVisualCard[] = [
     fractionId: 'plastic',
     title: 'ПЭТ-бутылки',
     caption: 'Смятые и сухие',
-    image: '/images/plastic-bales.jpg',
+    image: assetUrl('images/plastic-bales.jpg'),
     searchWord: 'бутылка',
   },
   {
@@ -83,7 +86,7 @@ export const MATERIAL_PHOTO_CARDS: MaterialVisualCard[] = [
     fractionId: 'paper',
     title: 'Картон и бумага',
     caption: 'Без жира и скотча',
-    image: '/images/cardboard-stack.jpg',
+    image: assetUrl('images/cardboard-stack.jpg'),
     searchWord: 'коробка',
   },
   {
@@ -91,7 +94,7 @@ export const MATERIAL_PHOTO_CARDS: MaterialVisualCard[] = [
     fractionId: 'caps',
     title: 'Крышечки',
     caption: 'Маркировки 2, 4, 5',
-    image: '/images/bottle-caps.jpg',
+    image: assetUrl('images/bottle-caps.jpg'),
     searchWord: 'крышеч',
   },
   {
@@ -99,7 +102,7 @@ export const MATERIAL_PHOTO_CARDS: MaterialVisualCard[] = [
     fractionId: 'glass',
     title: 'Стеклотара',
     caption: 'Банки и бутылки',
-    image: '/images/glass-bottles.jpg',
+    image: assetUrl('images/glass-bottles.jpg'),
     searchWord: 'стекл',
   },
   {
@@ -107,7 +110,7 @@ export const MATERIAL_PHOTO_CARDS: MaterialVisualCard[] = [
     fractionId: 'batteries',
     title: 'Батарейки',
     caption: 'В спецбоксы и Экодом',
-    image: '/images/batteries-box.jpg',
+    image: assetUrl('images/batteries-box.jpg'),
     searchWord: 'батарейк',
   },
   {
@@ -115,30 +118,30 @@ export const MATERIAL_PHOTO_CARDS: MaterialVisualCard[] = [
     fractionId: 'clothes',
     title: 'Текстиль',
     caption: 'Чистые вещи в оборот',
-    image: '/images/folded-clothes.jpg',
+    image: assetUrl('images/folded-clothes.jpg'),
     searchWord: 'одежда',
   },
 ];
 
 export const LESSON_COVERS: Record<string, { image: string; stamp: string }> = {
   '5r-principles': {
-    image: '/images/izhevsk-park.jpg',
+    image: assetUrl('images/izhevsk-park.jpg'),
     stamp: 'Парк Кирова · 5R',
   },
   'home-sorting-15min': {
-    image: '/images/plastic-bales.jpg',
+    image: assetUrl('images/plastic-bales.jpg'),
     stamp: 'Два потока дома',
   },
   'energy-water-home': {
-    image: '/images/izhevsk-pond.jpg',
+    image: assetUrl('images/izhevsk-pond.jpg'),
     stamp: 'Чистый пруд',
   },
   'izhevsk-sharing': {
-    image: '/images/folded-clothes.jpg',
+    image: assetUrl('images/folded-clothes.jpg'),
     stamp: 'БлагоДарю · БУлавка',
   },
   'transport-nature': {
-    image: '/images/pine-forest.jpg',
+    image: assetUrl('images/pine-forest.jpg'),
     stamp: 'Леса Удмуртии',
   },
 };
